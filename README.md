@@ -123,3 +123,47 @@ Los datos conservados podrían permitir una identificación indirecta al combina
 ## Despliegue
 
 El servicio de producción está conectado a la rama `master` de GitHub en Railway. Su configuración actual ejecuta `php artisan migrate --seed --force` antes de activar una versión. Las variables y los servicios externos se configuran en sus respectivos paneles; no forman parte del repositorio.
+
+## API
+
+La API REST versionada (`/api/v1`) permite consumir Sport Club desde clientes externos y la futura aplicación móvil usando autenticación por Bearer Token con **Laravel Sanctum** y documentación OpenAPI generada con **Scramble**.
+
+- **URL base local:** `http://127.0.0.1:8000/api/v1`
+- **URL base producción:** `https://sportclub.elnexusdigital.com/api/v1`
+- **Documentación Scramble:** `/docs/api` (y especificación OpenAPI en `/docs/api.json`)
+- **Colección de Bruno:** carpeta `bruno/` (incluye `apis-publicas/` y entornos `local` y `produccion` sin tokens reales)
+
+### Autenticación por token
+
+1. Envía una petición `POST /api/v1/login` con `email`, `password` y `device_name`.
+2. Copia el campo `token` de la respuesta JSON.
+3. En los demás endpoints, envía el encabezado `Authorization: Bearer <token>` y `Accept: application/json`.
+4. Los tokens expiran por defecto a los `1440` minutos (`24` horas, configurable con `SANCTUM_TOKEN_EXPIRATION`) y los tokens vencidos se depuran diariamente con `sanctum:prune-expired`.
+5. Para revocar el token actual, llama a `POST /api/v1/logout`.
+
+### Endpoints principales (`/api/v1`)
+
+| Método | Ruta | Descripción | Rol / Acceso |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/login` | Inicia sesión y emite token Sanctum (límite estricto: 5 req/min) | Público |
+| `POST` | `/api/v1/logout` | Revoca el token actual | Autenticado |
+| `GET` | `/api/v1/me` | Retorna el usuario autenticado y su rol | Autenticado |
+| `GET` | `/api/v1/dashboard` | Indicadores clave del dashboard según rol | Autenticado |
+| `GET` | `/api/v1/plans` | Lista paginada de planes con filtros (`is_active`, `search`, `min_price`, `max_price`) | Autenticado |
+| `GET` | `/api/v1/plans/{plan}` | Detalle de un plan | Autenticado |
+| `POST/PUT/PATCH/DELETE` | `/api/v1/plans` | Crear, actualizar y eliminar planes | Solo `master` |
+| `GET` | `/api/v1/sedes` | Lista paginada de sedes con filtros (`is_active`, `search`) | Autenticado |
+| `GET` | `/api/v1/sedes/{sede}` | Detalle de una sede | Autenticado |
+| `GET/POST` | `/api/v1/memberships` | Listar (con filtros `status`, `plan_id`, `sede_id`, `from`, `to`, `search`) y crear membresía | Autenticado (`member` ve las suyas; `master` ve todas) |
+| `GET/PUT/PATCH/DELETE` | `/api/v1/memberships/{membership}` | Ver, actualizar o cancelar/eliminar membresía | Dueño o `master` |
+| `GET/POST` | `/api/v1/payments` | Listar (con filtros `status`, `membership_id`, `from`, `to`) y registrar pago simulado que activa la membresía | Dueño o `master` |
+| `GET/PUT/PATCH/DELETE` | `/api/v1/payments/{payment}` | Ver (`member`/`master`), actualizar o eliminar pago (`master`) | Según `PaymentPolicy` |
+| `GET` | `/api/v1/departamentos` | Departamentos de Colombia desde API Colombia (con caché y tolerancia a fallos) | Autenticado |
+| `GET` | `/api/v1/sedes/{sede}/clima` | Clima actual de la sede desde Open-Meteo (con caché y tolerancia a fallos) | Autenticado |
+
+### APIs públicas utilizadas
+
+- **API Colombia** (`https://api-colombia.com/api/v1`): consulta de departamentos de Colombia (`GET /Department`), almacenada en caché en el backend (`12` horas).
+- **Open-Meteo** (`https://api.open-meteo.com/v1/forecast`): consulta del clima actual por coordenadas de cada sede (Bello y Envigado) para evaluar condiciones al aire libre, almacenada en caché (`30` minutos).
+
+Ambas integraciones se consumen únicamente desde el backend con `Http::timeout(5)->retry(2, 200)` y manejo controlado de errores hacia logs y Sentry.

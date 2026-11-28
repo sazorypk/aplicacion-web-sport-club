@@ -1,0 +1,26 @@
+meta {
+  name: Registrar Pago Simulado
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/payments
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "membership_id": 1,
+    "method": "simulated"
+  }
+}

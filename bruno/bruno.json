@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Sport Club API v1",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

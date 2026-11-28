@@ -1,0 +1,25 @@
+meta {
+  name: Open-Meteo - Error 400
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://api.open-meteo.com/v1/forecast?latitude=999&longitude=-75.5579
+  body: none
+  auth: none
+}
+
+params:query {
+  latitude: 999
+  longitude: -75.5579
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Caso de error controlado: latitud fuera de rango (-90 a 90).
+  Código esperado: 400 Bad Request con {"error": true, "reason": "..."}.
+}

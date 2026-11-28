@@ -1,0 +1,22 @@
+meta {
+  name: API Colombia - Departamentos
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://api-colombia.com/api/v1/Department
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  URL base: https://api-colombia.com/api/v1
+  Endpoint: GET /Department
+  Código esperado: 200 OK
+  Respuesta: Arreglo JSON con id, name, description, municipalities, population.
+}

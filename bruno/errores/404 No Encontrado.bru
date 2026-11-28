@@ -1,0 +1,19 @@
+meta {
+  name: 404 No Encontrado
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/plans/999999
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}

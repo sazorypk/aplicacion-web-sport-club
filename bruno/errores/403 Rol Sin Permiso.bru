@@ -1,0 +1,30 @@
+meta {
+  name: 403 Rol Sin Permiso
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/plans
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "Plan No Autorizado",
+    "price": 50000
+  }
+}
+
+docs {
+  Ejecutar con el token de un usuario con rol member para verificar respuesta 403 Forbidden.
+}

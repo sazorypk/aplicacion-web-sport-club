@@ -1,0 +1,20 @@
+meta {
+  name: API Colombia - Error 404
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://api-colombia.com/api/v1/Department/999999
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Caso de error controlado: recurso inexistente en API Colombia.
+  Código esperado: 404 Not Found.
+}

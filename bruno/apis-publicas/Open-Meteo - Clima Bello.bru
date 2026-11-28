@@ -1,0 +1,29 @@
+meta {
+  name: Open-Meteo - Clima Bello
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://api.open-meteo.com/v1/forecast?latitude=6.3373&longitude=-75.5579&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code&timezone=America/Bogota
+  body: none
+  auth: none
+}
+
+params:query {
+  latitude: 6.3373
+  longitude: -75.5579
+  current: temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code
+  timezone: America/Bogota
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  URL base: https://api.open-meteo.com/v1
+  Endpoint: GET /forecast
+  Código esperado: 200 OK
+  Consulta el clima actual para la Sede Norte (Bello, Antioquia).
+}

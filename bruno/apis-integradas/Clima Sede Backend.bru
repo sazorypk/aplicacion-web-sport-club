@@ -1,0 +1,19 @@
+meta {
+  name: Clima Sede Backend
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/sedes/1/clima
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Crear Plan
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/plans
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "Plan Fin de Semana",
+    "description": "Acceso sábados y domingos a dos disciplinas.",
+    "price": 69900,
+    "is_active": true,
+    "includes_all_disciplines": false,
+    "discipline_limit": 2
+  }
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Crear Membresia
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/memberships
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "plan_id": 1,
+    "sede_id": 1,
+    "disciplines": [
+      "Fútbol"
+    ]
+  }
+}
