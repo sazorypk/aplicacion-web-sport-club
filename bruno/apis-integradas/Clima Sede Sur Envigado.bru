@@ -1,0 +1,19 @@
+meta {
+  name: Clima Sede Sur Envigado
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/sedes/2/clima
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
