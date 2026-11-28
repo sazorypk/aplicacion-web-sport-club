@@ -5,9 +5,13 @@ use App\Models\Payment;
 use App\Models\Plan;
 use App\Models\Sede;
 use App\Models\User;
+use Illuminate\Http\Client\Request;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Laravel\Sanctum\Sanctum;
+use Sentry\SentrySdk;
+use Sentry\State\HubInterface;
 
 function createMemberUser(array $attributes = []): User
 {
@@ -91,6 +95,64 @@ it('enforces 401 without token, 403 for member on admin plan routes, and 404 for
     ])->assertForbidden();
 
     $this->getJson('/api/v1/plans/999999')->assertNotFound();
+});
+
+it('returns 429 for repeated logins to the same account across varying client addresses', function (): void {
+    $this->freezeTime();
+
+    for ($attempt = 1; $attempt <= 11; $attempt++) {
+        $this->withServerVariables(['REMOTE_ADDR' => "192.0.2.{$attempt}"])
+            ->postJson('/api/v1/login', [
+                'email' => 'rate-limit@sportclub.test',
+                'password' => 'wrong-password',
+                'device_name' => 'Bruno',
+            ])->assertStatus($attempt <= 10 ? 422 : 429);
+    }
+});
+
+it('sends a rejected API request to Better Stack without forwarding request data', function (): void {
+    $this->freezeTime();
+    config([
+        'services.better_stack.ingest_host' => 'logs.example.betterstackdata.com',
+        'services.better_stack.source_token' => 'fake-source-token',
+    ]);
+    Http::preventStrayRequests();
+    Http::fake(['https://logs.example.betterstackdata.com/' => Http::response(status: 202)]);
+
+    $this->withToken('private-client-token')->getJson('/api/v1/me?private=marker')
+        ->assertUnauthorized();
+
+    Http::assertSentCount(1);
+    Http::assertSent(fn (Request $request): bool => $request->url() === 'https://logs.example.betterstackdata.com/'
+        && $request->hasHeader('Authorization', 'Bearer fake-source-token')
+        && $request->data() === [
+            'dt' => now()->toISOString(),
+            'message' => 'Sport Club API request',
+            'method' => 'GET',
+            'route' => 'api.v1.me',
+            'status' => 401,
+        ]);
+});
+
+it('returns 403 before validating plan data when a member cannot create or update plans', function (): void {
+    $plan = Plan::create([
+        'name' => 'Plan existente',
+        'price' => 50000,
+        'is_active' => true,
+        'discipline_limit' => 1,
+    ]);
+    Sanctum::actingAs(createMemberUser());
+
+    $this->postJson('/api/v1/plans', [
+        'name' => $plan->name,
+        'price' => -1,
+    ])->assertForbidden();
+
+    $this->patchJson("/api/v1/plans/{$plan->id}", [
+        'price' => -1,
+    ])->assertForbidden();
+
+    $this->assertDatabaseHas('plans', ['id' => $plan->id, 'price' => 50000]);
 });
 
 it('allows master to manage plans and members to filter paginated plans', function (): void {
@@ -228,12 +290,20 @@ it('consumes public apis with caching and returns controlled 503 when external s
     $this->getJson('/api/v1/departamentos')
         ->assertOk()
         ->assertJsonPath('available', true)
+        ->assertJsonPath('source', 'api-colombia.com')
+        ->assertJsonPath('data.0.name', 'Antioquia');
+
+    $this->getJson('/api/v1/departamentos')
+        ->assertOk()
+        ->assertJsonPath('source', 'api-colombia.com (cache)')
         ->assertJsonPath('data.0.name', 'Antioquia');
 
     $this->getJson("/api/v1/sedes/{$sede->id}/clima")
         ->assertOk()
         ->assertJsonPath('available', true)
         ->assertJsonPath('weather.outdoor_suitable', true);
+
+    Http::assertSentCount(2);
 });
 
 it('returns controlled 503 when external public api fails', function (): void {
@@ -252,12 +322,24 @@ it('returns controlled 503 when external public api fails', function (): void {
         'api.open-meteo.com/*' => Http::response([], 500),
     ]);
 
-    $this->getJson("/api/v1/sedes/{$sede->id}/clima")
-        ->assertStatus(503)
-        ->assertJsonPath('available', false);
+    $originalHub = SentrySdk::getCurrentHub();
+    $hub = Mockery::mock(HubInterface::class);
+    $hub->shouldReceive('captureException')->once()->with(Mockery::type(RequestException::class), null);
+
+    try {
+        SentrySdk::setCurrentHub($hub);
+        $this->getJson("/api/v1/sedes/{$sede->id}/clima")
+            ->assertStatus(503)
+            ->assertJsonPath('available', false);
+    } finally {
+        SentrySdk::setCurrentHub($originalHub);
+    }
 });
 
 it('exposes scramble api documentation', function (): void {
     $this->get('/docs/api')->assertOk();
-    $this->get('/docs/api.json')->assertOk();
+    $this->get('/docs/api.json')
+        ->assertOk()
+        ->assertJsonPath('components.securitySchemes.http.scheme', 'bearer')
+        ->assertJsonPath('paths./v1/login.post.security', []);
 });

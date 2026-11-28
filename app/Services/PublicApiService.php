@@ -32,42 +32,33 @@ class PublicApiService
     public function getColombianDepartments(): array
     {
         $cacheKey = 'public_api.colombia.departments';
-        $cached = Cache::get($cacheKey);
-
-        if (is_array($cached)) {
-            return [
-                'available' => true,
-                'source' => 'api-colombia.com (cache)',
-                'message' => null,
-                'data' => $cached,
-            ];
-        }
+        $fromCache = true;
 
         try {
-            $response = Http::baseUrl(self::API_COLOMBIA_BASE_URL)
-                ->acceptJson()
-                ->timeout(5)
-                ->retry(2, 200)
-                ->get('/Department');
+            $departments = Cache::remember($cacheKey, now()->addHours(12), function () use (&$fromCache): array {
+                $fromCache = false;
+                $response = Http::baseUrl(self::API_COLOMBIA_BASE_URL)
+                    ->acceptJson()
+                    ->timeout(5)
+                    ->retry(2, 200)
+                    ->get('/Department')
+                    ->throw();
 
-            $response->throw();
-
-            $departments = collect($response->json())
-                ->map(fn (array $department): array => [
-                    'id' => $department['id'] ?? null,
-                    'name' => $department['name'] ?? null,
-                    'municipalities' => $department['municipalities'] ?? null,
-                    'population' => $department['population'] ?? null,
-                ])
-                ->sortBy('name')
-                ->values()
-                ->all();
-
-            Cache::put($cacheKey, $departments, now()->addHours(12));
+                return collect($response->json())
+                    ->map(fn (array $department): array => [
+                        'id' => $department['id'] ?? null,
+                        'name' => $department['name'] ?? null,
+                        'municipalities' => $department['municipalities'] ?? null,
+                        'population' => $department['population'] ?? null,
+                    ])
+                    ->sortBy('name')
+                    ->values()
+                    ->all();
+            });
 
             return [
                 'available' => true,
-                'source' => 'api-colombia.com',
+                'source' => $fromCache ? 'api-colombia.com (cache)' : 'api-colombia.com',
                 'message' => null,
                 'data' => $departments,
             ];

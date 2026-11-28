@@ -15,6 +15,8 @@ class AuthController extends Controller
 {
     /**
      * Authenticate user and issue a Sanctum bearer token.
+     *
+     * @unauthenticated
      */
     public function login(LoginRequest $request): JsonResponse
     {

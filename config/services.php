@@ -22,6 +22,11 @@ return [
         'key' => env('RESEND_API_KEY'),
     ],
 
+    'better_stack' => [
+        'ingest_host' => env('BETTER_STACK_INGEST_HOST'),
+        'source_token' => env('BETTER_STACK_SOURCE_TOKEN'),
+    ],
+
     'ses' => [
         'key' => env('AWS_ACCESS_KEY_ID'),
         'secret' => env('AWS_SECRET_ACCESS_KEY'),

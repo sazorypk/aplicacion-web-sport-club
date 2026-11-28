@@ -104,6 +104,8 @@ Laravel utiliza el transporte de Resend para correo transaccional, incluido el r
 
 Un monitor de disponibilidad consulta la URL pública de la aplicación. La configuración del intervalo, los destinatarios y las alertas se administra en Better Stack.
 
+Para recibir registros de la API, crea una fuente HTTP en Better Stack Telemetry y configura `BETTER_STACK_INGEST_HOST` (solo el nombre del servidor de ingesta) y `BETTER_STACK_SOURCE_TOKEN` en Railway. Después de desplegar, consulta Live Tail y verifica un evento `Sport Club API request`. El registro contiene la fecha, el método, el nombre de la ruta y el estado HTTP. No incluye direcciones IP, identificadores, datos de la petición ni credenciales de los usuarios.
+
 ### Backblaze B2
 
 El disco `s3` de Laravel utiliza el bucket privado de B2. Las fotos de perfil se suben al prefijo `profile-photos/` y se entregan a través de una ruta autenticada, sin depender exclusivamente del disco local del servidor. Para ese prefijo se configuró la eliminación de versiones ocultas después de un día; al quitar una foto, su eliminación física puede no ser inmediata.
@@ -145,7 +147,7 @@ La API REST versionada (`/api/v1`) permite consumir Sport Club desde clientes ex
 
 | Método | Ruta | Descripción | Rol / Acceso |
 | --- | --- | --- | --- |
-| `POST` | `/api/v1/login` | Inicia sesión y emite token Sanctum (límite estricto: 5 req/min) | Público |
+| `POST` | `/api/v1/login` | Inicia sesión y emite token Sanctum. Límite de 5 peticiones por minuto para cada par IP y correo, y de 10 por correo aunque cambie la IP. | Público |
 | `POST` | `/api/v1/logout` | Revoca el token actual | Autenticado |
 | `GET` | `/api/v1/me` | Retorna el usuario autenticado y su rol | Autenticado |
 | `GET` | `/api/v1/dashboard` | Indicadores clave del dashboard según rol | Autenticado |

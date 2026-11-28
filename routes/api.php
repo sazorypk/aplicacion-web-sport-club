@@ -7,9 +7,10 @@ use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\PlanController;
 use App\Http\Controllers\Api\V1\PublicApiController;
 use App\Http\Controllers\Api\V1\SedeController;
+use App\Http\Middleware\SendApiTelemetry;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('v1')->name('api.v1.')->group(function (): void {
+Route::prefix('v1')->name('api.v1.')->middleware(SendApiTelemetry::class)->group(function (): void {
     Route::post('/login', [AuthController::class, 'login'])
         ->middleware('throttle:api-login')
         ->name('login');

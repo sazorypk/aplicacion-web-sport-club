@@ -38,10 +38,14 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
 
-        RateLimiter::for('api-login', function (Request $request): Limit {
-            $email = strtolower((string) $request->input('email', ''));
+        RateLimiter::for('api-login', function (Request $request): array {
+            $email = $request->input('email');
+            $email = is_string($email) ? strtolower(trim($email)) : '';
 
-            return Limit::perMinute(5)->by($request->ip().'|'.$email);
+            return [
+                Limit::perMinute(5)->by('client:'.$request->ip().'|'.$email),
+                Limit::perMinute(10)->by('account:'.$email),
+            ];
         });
 
         Gate::define('viewApiDocs', fn (?User $user = null): bool => true);
