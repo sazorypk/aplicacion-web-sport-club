@@ -63,6 +63,43 @@ it('authenticates a user via api login, exposes me without sensitive fields, and
         ->assertUnauthorized();
 });
 
+it('authenticates a user via api login with the username, like the web login', function (): void {
+    createMemberUser([
+        'username' => 'socio.api',
+    ]);
+
+    $this->postJson('/api/v1/login', [
+        'username' => 'socio.api',
+        'password' => 'password',
+        'device_name' => 'App movil',
+    ])
+        ->assertOk()
+        ->assertJsonPath('user.username', 'socio.api')
+        ->assertJsonStructure(['token']);
+});
+
+it('returns 422 under username when the username or password is wrong, and requires a credential', function (): void {
+    createMemberUser([
+        'username' => 'socio.api',
+    ]);
+
+    $this->postJson('/api/v1/login', [
+        'username' => 'socio.api',
+        'password' => 'wrong-password',
+        'device_name' => 'App movil',
+    ])
+        ->assertStatus(422)
+        ->assertJsonValidationErrors(['username'])
+        ->assertJsonMissingValidationErrors(['email']);
+
+    $this->postJson('/api/v1/login', [
+        'password' => 'password',
+        'device_name' => 'App movil',
+    ])
+        ->assertStatus(422)
+        ->assertJsonValidationErrors(['username']);
+});
+
 it('returns 422 on invalid login credentials and 429 when login rate limit is exceeded', function (): void {
     createMemberUser([
         'email' => 'bruteforce@sportclub.test',

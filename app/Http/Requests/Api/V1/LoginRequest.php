@@ -12,14 +12,36 @@ class LoginRequest extends FormRequest
     }
 
     /**
+     * The user signs in with the username (same as the web) or with the email.
+     *
      * @return array<string, mixed>
      */
     public function rules(): array
     {
         return [
-            'email' => ['required', 'email'],
+            'username' => ['required_without:email', 'nullable', 'string', 'max:255'],
+            'email' => ['required_without:username', 'nullable', 'email'],
             'password' => ['required', 'string'],
             'device_name' => ['required', 'string', 'max:255'],
         ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'username.required_without' => 'El nombre de usuario es obligatorio.',
+            'email.required_without' => 'El nombre de usuario es obligatorio.',
+        ];
+    }
+
+    /**
+     * The credential field the client sent: "username" or "email".
+     */
+    public function loginField(): string
+    {
+        return $this->filled('username') ? 'username' : 'email';
     }
 }

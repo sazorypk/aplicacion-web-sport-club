@@ -21,11 +21,12 @@ class AuthController extends Controller
     public function login(LoginRequest $request): JsonResponse
     {
         $credentials = $request->validated();
-        $user = User::where('email', $credentials['email'])->first();
+        $loginField = $request->loginField();
+        $user = User::where($loginField, $credentials[$loginField])->first();
 
         if (! $user || ! Hash::check($credentials['password'], $user->password) || $user->anonymized_at !== null) {
             throw ValidationException::withMessages([
-                'email' => ['Las credenciales proporcionadas no son válidas.'],
+                $loginField => ['Las credenciales proporcionadas no son válidas.'],
             ]);
         }
 
