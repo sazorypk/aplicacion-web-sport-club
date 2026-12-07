@@ -32,8 +32,8 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'username.required_without' => 'El nombre de usuario es obligatorio.',
-            'email.required_without' => 'El nombre de usuario es obligatorio.',
+            'username.required_without' => 'Escribe tu nombre de usuario.',
+            'email.required_without' => 'Escribe tu nombre de usuario o tu correo.',
         ];
     }
 

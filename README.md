@@ -137,7 +137,7 @@ La API REST versionada (`/api/v1`) permite consumir Sport Club desde clientes ex
 
 ### Autenticación por token
 
-1. Envía una petición `POST /api/v1/login` con `email`, `password` y `device_name`.
+1. Envía una petición `POST /api/v1/login` con `username` (el mismo nombre de usuario de la web) o `email`, junto con `password` y `device_name`.
 2. Copia el campo `token` de la respuesta JSON.
 3. En los demás endpoints, envía el encabezado `Authorization: Bearer <token>` y `Accept: application/json`.
 4. Los tokens expiran por defecto a los `1440` minutos (`24` horas, configurable con `SANCTUM_TOKEN_EXPIRATION`) y los tokens vencidos se depuran diariamente con `sanctum:prune-expired`.
@@ -147,7 +147,7 @@ La API REST versionada (`/api/v1`) permite consumir Sport Club desde clientes ex
 
 | Método | Ruta | Descripción | Rol / Acceso |
 | --- | --- | --- | --- |
-| `POST` | `/api/v1/login` | Inicia sesión y emite token Sanctum. Límite de 5 peticiones por minuto para cada par IP y correo, y de 10 por correo aunque cambie la IP. | Público |
+| `POST` | `/api/v1/login` | Inicia sesión y emite token Sanctum. Acepta `username` o `email`. Límite de 5 peticiones por minuto para cada par IP y usuario o correo, y de 10 por cuenta aunque cambie la IP. | Público |
 | `POST` | `/api/v1/logout` | Revoca el token actual | Autenticado |
 | `GET` | `/api/v1/me` | Retorna el usuario autenticado y su rol | Autenticado |
 | `GET` | `/api/v1/dashboard` | Indicadores clave del dashboard según rol | Autenticado |
