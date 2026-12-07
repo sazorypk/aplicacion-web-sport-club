@@ -22,14 +22,15 @@
 .dash-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: .75rem; margin-top: .75rem; }
 .dash-card { border: 1px solid #e3e3e3; border-radius: 12px; padding: 1rem; background: #fff; }
 .dash-card__title { font-weight: 600; margin-bottom: .75rem; }
-.dash-chart { width: 100%; height: auto; display: block; }
-.dash-chart text { font-size: 11px; fill: #6c757d; }
-.dash-chart .grid { stroke: #e9ecef; stroke-width: 1; }
+.dash-chart { position: relative; height: 220px; }
 .dash-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .8rem; margin-top: .5rem; }
 .dash-legend__item { display: inline-flex; align-items: center; gap: .35rem; }
 .dash-legend__swatch { width: .75rem; height: .75rem; border-radius: 3px; display: inline-block; }
 .dash-pie { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.dash-pie svg { width: 170px; height: 170px; flex: 0 0 auto; }
+.dash-pie__chart { position: relative; width: 170px; height: 170px; flex: 0 0 auto; }
+.dash-pie__total { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; line-height: 1.1; }
+.dash-pie__total strong { font-size: 1.4rem; color: #212529; }
+.dash-pie__total span { font-size: .7rem; color: #6c757d; }
 .dash-pie .dash-legend { flex-direction: column; margin-top: 0; }
 
 .dash-chip { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-size: .75rem; font-weight: 600; color: color-mix(in srgb, var(--tone, var(--dash-secondary)) 80%, #000); background: color-mix(in srgb, var(--tone, var(--dash-secondary)) 15%, #fff); border: 1px solid color-mix(in srgb, var(--tone, var(--dash-secondary)) 35%, transparent); white-space: nowrap; }

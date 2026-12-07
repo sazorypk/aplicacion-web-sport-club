@@ -4,6 +4,7 @@
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+@vite('resources/js/dashboard.js')
 @endpush
 
 @section('content')
