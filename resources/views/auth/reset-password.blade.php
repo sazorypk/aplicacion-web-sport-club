@@ -5,7 +5,7 @@
 @section('content')
 <div class="container ui-page">
     <div class="ui-auth">
-        <div class="ui-auth__header"><span class="ui-auth__badge"><img src="{{ asset('assets/img/logo.png') }}" alt="" width="48" height="48"></span></div>
+        <div class="ui-auth__header"><span class="ui-auth__badge"><img src="{{ asset('assets/img/logo-blanco.png') }}" alt="" width="48" height="48"></span></div>
             <div class="ui-card">
                 <div class="ui-card__body">
                     <h1 class="ui-auth__title mb-3">Crear nueva contraseña</h1>

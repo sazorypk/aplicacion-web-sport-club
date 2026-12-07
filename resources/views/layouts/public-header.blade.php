@@ -1,7 +1,7 @@
 <header class="public-header">
     <nav class="public-header__nav" aria-label="Navegación principal">
         <a href="{{ route('inicio') }}" class="public-header__logo">
-            <img src="{{ asset('assets/img/logo.png') }}" alt="Sport Club" class="public-header__logo-image">
+            <img src="{{ asset('assets/img/logo-blanco.png') }}" alt="Sport Club" class="public-header__logo-image">
         </a>
         <ul class="public-header__menu public-header__desktop" id="landing-menu">
             <li><a href="{{ route('inicio') }}" class="public-header__link">Inicio</a></li>

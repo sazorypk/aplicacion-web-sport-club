@@ -4,7 +4,7 @@
 <div class="container ui-page">
     <div class="ui-auth">
         <div class="ui-auth__header">
-            <span class="ui-auth__badge"><img src="{{ asset('assets/img/logo.png') }}" alt="" width="48" height="48"></span>
+            <span class="ui-auth__badge"><img src="{{ asset('assets/img/logo-blanco.png') }}" alt="" width="48" height="48"></span>
             <h1 class="ui-auth__title">Iniciar sesión</h1>
             <p class="ui-auth__subtitle">Entra con tu nombre de usuario para ver tu panel.</p>
         </div>

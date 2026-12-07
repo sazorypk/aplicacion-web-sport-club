@@ -31,7 +31,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark app-nav" aria-label="Navegación de la cuenta">
         <div class="container">
             <a class="navbar-brand me-lg-4" href="{{ $isMaster ? route('admin.dashboard') : route('dashboard') }}">
-                <img src="{{ asset('assets/img/logo.png') }}" alt="Sport Club" class="app-nav__logo" width="84" height="84">
+                <img src="{{ asset('assets/img/logo-blanco.png') }}" alt="Sport Club" class="app-nav__logo" width="84" height="84">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#app-nav-menu" aria-controls="app-nav-menu" aria-expanded="false" aria-label="Abrir menú de la cuenta">
                 <span class="navbar-toggler-icon"></span>
