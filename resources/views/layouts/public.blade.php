@@ -22,10 +22,12 @@
                 ['route' => 'admin.miembros.index', 'label' => 'Miembros', 'active' => 'admin.miembros.*'],
                 ['route' => 'admin.planes.index', 'label' => 'Planes', 'active' => 'admin.planes.*'],
                 ['route' => 'admin.privacy-requests.index', 'label' => 'Privacidad', 'active' => 'admin.privacy-requests.*'],
+                ['route' => 'clima', 'label' => 'Clima', 'active' => 'clima'],
             ]
             : [
                 ['route' => 'dashboard', 'label' => 'Mi panel', 'active' => 'dashboard'],
                 ['route' => 'mi-membresia.index', 'label' => 'Mi membresía', 'active' => 'mi-membresia.*'],
+                ['route' => 'clima', 'label' => 'Clima', 'active' => 'clima'],
             ];
     @endphp
     <nav class="navbar navbar-expand-lg navbar-dark app-nav" aria-label="Navegación de la cuenta">

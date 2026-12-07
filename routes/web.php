@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AccountDeletionRequestController as AdminAccountD
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\MemberController;
 use App\Http\Controllers\Admin\PlanController;
+use App\Http\Controllers\ClimaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MembershipController;
 use App\Http\Controllers\ProfileController;
@@ -38,6 +39,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile/deletion-request', [AccountDeletionRequestController::class, 'store'])->name('profile.deletion-request.store');
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/clima', [ClimaController::class, 'index'])->name('clima');
     Route::get('/mi-membresia', [MembershipController::class, 'index'])->name('mi-membresia.index');
     Route::get('/mi-membresia/crear', [MembershipController::class, 'create'])->name('mi-membresia.create');
     Route::post('/mi-membresia', [MembershipController::class, 'store'])->name('mi-membresia.store');
