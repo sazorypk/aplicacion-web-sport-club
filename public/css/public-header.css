@@ -32,15 +32,3 @@
     .public-header__mobile-actions a { text-align: center; }
 }
 
-@media (max-width: 600px) {
-    .account-nav > .container { gap: 10px; flex-wrap: wrap; }
-    .account-nav .navbar-brand { margin-right: 0; }
-    .account-nav .d-flex { flex-wrap: wrap; }
-    .admin-members-table, .admin-members-table tbody, .admin-members-table tr, .admin-members-table td { display: block; width: 100%; }
-    .admin-members-table thead { display: none; }
-    .admin-members-table tr { margin-bottom: 16px; border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; }
-    .admin-members-table td[data-label] { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 10px 12px; overflow-wrap: anywhere; }
-    .admin-members-table td[data-label]::before { content: attr(data-label); font-weight: 600; color: #495057; }
-    .admin-members-table td[data-label="Membresías"] { display: block; }
-    .admin-members-table td[data-label="Membresías"]::before { display: block; margin-bottom: 8px; }
-}
