@@ -1,3 +1,3 @@
-@if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
-@if(session('error'))<div class="alert alert-danger">{{ session('error') }}</div>@endif
-@if($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+@if(session('success'))<div class="ui-alert ui-alert--success" role="status"><span class="ui-alert__icon" aria-hidden="true">✓</span><div>{{ session('success') }}</div></div>@endif
+@if(session('error'))<div class="ui-alert ui-alert--danger" role="alert"><span class="ui-alert__icon" aria-hidden="true">!</span><div>{{ session('error') }}</div></div>@endif
+@if($errors->any())<div class="ui-alert ui-alert--danger" role="alert"><span class="ui-alert__icon" aria-hidden="true">!</span><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif

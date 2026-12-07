@@ -8,12 +8,10 @@
 @endpush
 
 @section('content')
-<div class="container py-5 dash">
+<div class="container ui-page dash">
     <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
         <div class="d-flex align-items-center gap-3">
-            @if(auth()->user()->profile_photo_path)
-                <img src="{{ route('profile.photo.show') }}" alt="Tu foto de perfil" class="rounded-circle object-fit-cover" width="72" height="72">
-            @endif
+            <x-ui.avatar :user="auth()->user()" size="lg" :photo="true" />
             <div>
                 <h1 class="h2 mb-1 dash-greeting"><span class="dash-greeting__wave" aria-hidden="true">👋</span> Bienvenido/a, {{ auth()->user()->name }}</h1>
                 <p class="text-secondary mb-0">Rol: {{ auth()->user()->role === 'master' ? 'Administrador' : 'Miembro' }}</p>
@@ -49,7 +47,7 @@
                         <div class="small text-secondary">Vence el {{ $dashboard['currentMembership']['end_date'] }}</div>
                     @endif
                 </div>
-                <span class="dash-chip dash-tone-{{ $dashboard['currentMembership']['status']['tone'] }}">{{ $dashboard['currentMembership']['status']['label'] }}</span>
+                <span class="ui-chip tone-{{ $dashboard['currentMembership']['status']['tone'] }}">{{ $dashboard['currentMembership']['status']['label'] }}</span>
             </div>
         @else
             <p class="mt-4 mb-0">El siguiente paso es escoger el plan y la sede que prefieres.</p>

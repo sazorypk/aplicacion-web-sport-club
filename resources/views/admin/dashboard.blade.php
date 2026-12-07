@@ -8,7 +8,7 @@
 @endpush
 
 @section('content')
-<div class="container py-5 dash">
+<div class="container ui-page dash">
     <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
         <div>
             <h1 class="mb-1 dash-greeting"><span class="dash-greeting__wave" aria-hidden="true">👋</span> Hola, {{ auth()->user()->name }}</h1>

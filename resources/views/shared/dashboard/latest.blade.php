@@ -9,7 +9,7 @@
                     <strong>#{{ $item['id'] }} · {{ $item['plan'] }}</strong>
                     <div class="dash-latest__sub">@if($showMember ?? true){{ $item['member'] }} · @endif{{ $item['sede'] }} · {{ $item['created_at'] }}</div>
                 </div>
-                <span class="dash-chip dash-tone-{{ $item['status']['tone'] }}">{{ $item['status']['label'] }}</span>
+                <span class="ui-chip tone-{{ $item['status']['tone'] }}">{{ $item['status']['label'] }}</span>
             </li>
         @endforeach
     </ul>
