@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\AccountDeletionRequestController;
 use App\Http\Controllers\Admin\AccountDeletionRequestController as AdminAccountDeletionRequestController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\MemberController;
 use App\Http\Controllers\Admin\PlanController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MembershipController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfilePhotoController;
@@ -35,7 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile/deletion-request', [AccountDeletionRequestController::class, 'store'])->name('profile.deletion-request.store');
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/mi-membresia', [MembershipController::class, 'index'])->name('mi-membresia.index');
     Route::get('/mi-membresia/crear', [MembershipController::class, 'create'])->name('mi-membresia.create');
     Route::post('/mi-membresia', [MembershipController::class, 'store'])->name('mi-membresia.store');
@@ -44,7 +46,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'master'])->group(function () {
-    Route::view('/', 'admin.dashboard')->name('dashboard');
+    Route::get('/', AdminDashboardController::class)->name('dashboard');
     Route::get('/solicitudes-privacidad', [AdminAccountDeletionRequestController::class, 'index'])->name('privacy-requests.index');
     Route::patch('/solicitudes-privacidad/{accountDeletionRequest}', [AdminAccountDeletionRequestController::class, 'update'])->name('privacy-requests.update');
     Route::post('/solicitudes-privacidad/{accountDeletionRequest}/anonimizar', [AdminAccountDeletionRequestController::class, 'anonymize'])->name('privacy-requests.anonymize');
