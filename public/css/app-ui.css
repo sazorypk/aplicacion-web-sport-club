@@ -26,7 +26,6 @@
 
 /* Base */
 .app-body {
-    --bs-body-bg: var(--sc-bg);
     --bs-body-color: var(--sc-text);
     --bs-secondary-color: var(--sc-muted);
     --bs-link-color: var(--sc-red-strong);
