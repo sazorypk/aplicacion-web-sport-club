@@ -1,10 +1,10 @@
 <section>
-    <h2 class="h4">Solicitar eliminación de cuenta</h2>
-    <p class="text-secondary">Tu cuenta permanecerá activa mientras el responsable revisa tu solicitud. Al atenderla se desactivará el acceso, se sustituirán tus datos de identificación y se cancelarán las membresías activas o pendientes; los registros de membresías y pagos simulados se conservarán para el proyecto. Puedes escribir a <a href="mailto:privacidad@correo.sportclub.elnexusdigital.com">privacidad@correo.sportclub.elnexusdigital.com</a>.</p>
-    @if (session('deletion_request_status'))<div class="alert alert-success" role="status">{{ session('deletion_request_status') }}</div>@endif
-    @if ($errors->deletionRequest->any())<div class="alert alert-danger" role="alert">{{ $errors->deletionRequest->first() }}</div>@endif
+    <h2 class="ui-card__title mb-1">Solicitar eliminación de cuenta</h2>
+    <p class="text-secondary small">Tu cuenta permanecerá activa mientras el responsable revisa tu solicitud. Al atenderla se desactivará el acceso, se sustituirán tus datos de identificación y se cancelarán las membresías activas o pendientes; los registros de membresías y pagos simulados se conservarán para el proyecto. Puedes escribir a <a href="mailto:privacidad@correo.sportclub.elnexusdigital.com">privacidad@correo.sportclub.elnexusdigital.com</a>.</p>
+    @if (session('deletion_request_status'))<div class="ui-alert ui-alert--success" role="status">{{ session('deletion_request_status') }}</div>@endif
+    @if ($errors->deletionRequest->any())<div class="ui-alert ui-alert--danger" role="alert">{{ $errors->deletionRequest->first() }}</div>@endif
     @if ($deletionRequest)
-        <div class="alert alert-info">Tu solicitud está {{ $deletionRequest->status === 'in_review' ? 'en revisión' : 'pendiente de revisión' }}.</div>
+        <div class="ui-alert ui-alert--info">Tu solicitud está {{ $deletionRequest->status === 'in_review' ? 'en revisión' : 'pendiente de revisión' }}.</div>
     @else
         <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#confirm-deletion-request">Solicitar eliminación</button>
         <div class="modal fade" id="confirm-deletion-request" tabindex="-1" aria-labelledby="deletion-request-title" aria-hidden="true">

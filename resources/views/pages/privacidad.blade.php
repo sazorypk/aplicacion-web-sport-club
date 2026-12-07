@@ -1,7 +1,7 @@
 @extends('layouts.public')
 @section('title', 'Política de privacidad | Sport Club')
 @section('content')
-<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-9">
+<div class="container ui-page ui-page--narrow"><div class="ui-card"><div class="ui-card__body">
     <h1>Política de tratamiento de datos personales y privacidad</h1>
     <p class="text-secondary">Versión 11 de noviembre de 2026 · Proyecto académico de prueba</p>
     <h2 class="h4 mt-4">Responsable y contacto</h2>

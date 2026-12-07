@@ -8,7 +8,7 @@
 .dash-alert__icon { font-size: 1.25rem; }
 
 .dash-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75rem; }
-.dash-kpi { --tone: var(--sc-info); border-radius: 12px; padding: .9rem 1rem; border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent); background: color-mix(in srgb, var(--tone) 9%, #fff); min-height: 96px; }
+.dash-kpi { border-radius: 12px; padding: .9rem 1rem; border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent); background: color-mix(in srgb, var(--tone) 9%, #fff); min-height: 96px; }
 .dash-kpi__label { display: flex; align-items: center; gap: .4rem; font-size: .82rem; color: #444; }
 .dash-kpi__dot { width: .65rem; height: .65rem; border-radius: 50%; background: var(--tone); flex: 0 0 auto; }
 .dash-kpi__value { font-size: 1.6rem; font-weight: 700; margin-top: .35rem; line-height: 1.2; word-break: break-word; }
